@@ -1,0 +1,291 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    background-color: #f1f1f1;
+    font-size: 16px;
+}
+:root{
+    --primary-color: #de398b;
+    --text-color: #fff;
+    --other-color: #000;
+}
+a{
+    text-decoration: none;
+}
+.flex{
+    display: flex;
+}
+.grid{
+    display: grid;
+}
+svg{
+    width: 24px;
+}
+img{
+    width: 100%;
+    object-fit: cover;
+}
+/* HEADER SITE */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--primary-color);
+}
+
+.container_logo{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.logo{
+    color: var(--text-color);
+    font-size: 30px;
+    font-weight: bold;
+}
+.container_logo a{
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--text-color);
+    margin-right: 10px;
+}
+.container_logo a:first-child{
+    position: relative;
+}
+.container_logo a:first-child::before{
+    content:'';
+    display: inline-block;
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    height: 3px;
+    border-radius: 10px;
+    background-color: var(--text-color);
+}
+
+.link_btn{
+    border: none;
+    padding: 10px 24px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+    font-size: 17px;
+    color: var(--primary-color);
+    box-shadow: 0 0 1px rgb(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+.container_menu_mobile{
+    background-color: var(--primary-color);
+    position: fixed;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    padding: 30px 20px;
+    transform-origin: left 50%;
+    transition: 300ms ease-in-out;
+}
+#open_menu{
+    display: none;
+}
+
+/* SECTION PRESENTATION */
+.section-presentation{
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(to bottom, rgb(254, 163, 209), rgba(0, 0, 0, 0.1)) ,url(images/pupil.webp);
+    background-position: center;
+    background-size: cover;
+    padding-top: 100px;
+}
+
+.content_text{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.content_text h1{
+    font-size: 35px;
+    line-height: 45px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.content_text p{
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.transparent{
+    background-color: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+}
+.transparent:hover{
+    background-color: var(--text-color);
+    color: var(--primary-color);
+}
+
+/* SECTION SERVICES */
+.section-services{
+    padding: 50px;
+    background-color: var(--text-color);
+}
+.section-services .grid-services{
+    max-width: 1024px;
+    width: 100%;
+    margin: auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.grid-services section{
+    display: flex;
+    align-items: center;
+    animation: display 400ms linear;
+    border: 1px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 2px;
+    transition: 300ms linear;
+}
+.grid-services section:nth-child(2),
+.grid-services section:nth-child(4) {
+    gap: 10px;
+}
+.grid-services section:hover{
+    transform: translateY(-3px);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+.grid-services section h2{
+    font-size: 22px;
+}
+.grid-services section img{
+    width: 80px;
+    height: 80px;
+}
+
+@keyframes display {
+    0%{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* STYLESHEETS FOR TABLET */
+@media screen and (width <= 1024px) {
+    /* HEADER SITE */
+    header{
+        padding: 20px 3%;
+    }
+    .logo{
+        font-size: 25px;
+    }
+    header .links_btns,
+    .nav_bar_desktop{
+        display: none;
+    }
+    #close_menu{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    .menu_mobile{
+        margin-top: 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    .menu_mobile a{
+        display: block;
+        width: 100%;
+        color: var(--text-color);
+        transition: 300ms ease-in-out;
+        font-size: 18px;
+    }
+    .menu_mobile a:hover{
+        padding: 8px 20px;
+        background-color: var(--text-color);
+        color: var(--primary-color);
+        border-radius: 10px;
+    }
+    .container_menu_mobile .absolute_btns{
+        position: absolute;
+        bottom: 20px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .absolute_btns button{
+        display: block;
+        width: 100% !important;
+    }
+    #open_menu{
+        display: block;
+    }
+    #close_menu,
+    #open_menu{
+        padding: 5px 8px;
+        background-color: transparent;
+        color: var(--text-color);
+        cursor: pointer;
+        border: 2px solid var(--text-color);
+    }
+
+    /* SECTION PRESENTATION */
+    .section-presentation{
+        padding: 80px 20px;
+    }
+    /* SECTION SERVICES */
+    .section-services .grid-services{
+        width: 100% !important;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* STYLESHEETS FOR MOBILE */
+@media screen and (width <= 768px) {
+    /* SECTION SERVICES */
+    .section-services{
+        padding: 50px 24px;
+    }
+    .section-services .grid-services{
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+@media screen and (width <= 640px) {
+    /* SECTION PRESENTATION */
+    .section-presentation{
+        min-height: calc(100vh - 80px);
+    }
+    .content_text h1{
+        font-size: 28px;
+        line-height: 35px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .links_btns_presentation{
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .links_btns_presentation .link_btn{
+        display: block;
+        width: 100%;
+    }
+}
