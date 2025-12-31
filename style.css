@@ -259,10 +259,11 @@ header{
 @media screen and (width <= 768px) {
     /* SECTION SERVICES */
     .section-services{
-        padding: 50px 24px;
+        padding: 50px 20px;
     }
     .section-services .grid-services{
-        grid-template-columns: 1fr;
+        max-width: 100%;
+        grid-template-columns: 100%;
         gap: 20px;
     }
 }
